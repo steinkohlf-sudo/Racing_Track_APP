@@ -6,13 +6,15 @@ filterbaren Dashboard anzeigen. Die Daten liegen in einer SQLite-Datei auf dem N
 
 ## Features
 
-- Eingabe von Fahrer, Strecke, Auto, Rundenzeit (`m:ss.mmm`), Datum und Notiz
-- Dashboard mit Klick-Sortierung auf jeder Spalte (auf-/absteigend)
+- Auswahllisten für Strecke und Auto mit allen aktiven iRacing-Inhalten
+  (Strecken: alle Road-Kurse inkl. Varianten – Roval- und Street-Courses dabei, Oval/Dirt/Rallycross raus;
+  Autos: Road-Klassen; Stand in `public/iracing-data.js`)
+- Dashboard mit Klick-Sortierung auf jeder Spalte (auf-/absteigend, auch nach Datum)
 - Filter nach Fahrer, Strecke und Auto plus Freitextsuche
 - Bestzeit pro Strecke wird grün mit 🏆 hervorgehoben
-- Kennzahlen: Runden im Filter, Bestzeit, mediane Rundenzeit, aktive Fahrer
+- Kennzahlen: Runden im Filter, Bestzeit, gesamte Fahrzeit, aktive Fahrer
 - Einträge bearbeiten und löschen
-- PIN-Schutz, responsiv für iPad und Smartphone („Zum Home-Bildschirm“ macht es zur App)
+- PIN-Schutz, Dark Mode, responsiv für iPad und Smartphone („Zum Home-Bildschirm“ macht es zur App)
 - Daten in einer einzelnen SQLite-Datei – einfach zu sichern
 
 ## Setup auf der Synology NAS (Container Manager)
@@ -20,7 +22,7 @@ filterbaren Dashboard anzeigen. Die Daten liegen in einer SQLite-Datei auf dem N
 1. Repo auf die NAS klonen oder die Dateien in einen freigegebenen Ordner legen
    (z. B. `/docker/racing-track-app`).
 2. In `docker-compose.yml` die Umgebungsvariable `APP_PIN` auf eine eigene PIN setzen
-   (Standard: `1234` – unbedingt ändern!).
+   (im Repo aktuell: `213`).
 3. *Container Manager* → *Projekt* → *Erstellen* → den Ordner mit der
    `docker-compose.yml` auswählen → *Erstellen*.
 4. Im Heimnetz öffnen: `http://<nas-ip>:8080`, PIN eingeben, fertig.

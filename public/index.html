@@ -24,48 +24,18 @@
   <header class="app-header">
     <div class="header-inner">
       <h1>🏁 Racing Track App</h1>
-      <button id="lock-btn" class="btn btn-ghost" title="App sperren">🔒 Sperren</button>
+      <div class="header-actions">
+        <button id="theme-btn" class="btn btn-ghost" title="Dark Mode umschalten">🌙</button>
+        <button id="lock-btn" class="btn btn-ghost" title="App sperren">🔒</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <section class="stats" id="stats"></section>
 
-    <section class="card form-card">
-      <h2 id="form-title">Neue Rundenzeit eintragen</h2>
-      <form id="entry-form">
-        <div class="form-grid">
-          <label class="field">
-            <span>Fahrer *</span>
-            <input name="driver" list="driver-list" required maxlength="60" placeholder="z. B. Max">
-          </label>
-          <label class="field">
-            <span>Strecke *</span>
-            <input name="track" list="track-list" required maxlength="80" placeholder="z. B. Spa-Francorchamps">
-          </label>
-          <label class="field">
-            <span>Auto *</span>
-            <input name="car" list="car-list" required maxlength="80" placeholder="z. B. Porsche 911 GT3 R">
-          </label>
-          <label class="field">
-            <span>Rundenzeit * (m:ss.mmm)</span>
-            <input name="lapTime" required placeholder="1:47.325" inputmode="text">
-          </label>
-          <label class="field">
-            <span>Datum *</span>
-            <input name="date" type="date" required>
-          </label>
-          <label class="field field-wide">
-            <span>Notiz</span>
-            <input name="note" maxlength="300" placeholder="optional, z. B. Setup oder Wetter">
-          </label>
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary" id="submit-btn">Speichern</button>
-          <button type="button" class="btn btn-ghost hidden" id="cancel-edit-btn">Abbrechen</button>
-        </div>
-        <p id="form-error" class="form-error hidden"></p>
-      </form>
+    <section class="card action-card">
+      <button id="open-form-btn" class="btn btn-primary btn-big">➕ Neue Rundenzeit eintragen</button>
     </section>
 
     <section class="card">
@@ -95,10 +65,53 @@
     </section>
   </main>
 
-  <datalist id="driver-list"></datalist>
-  <datalist id="track-list"></datalist>
-  <datalist id="car-list"></datalist>
+  <footer class="sponsor-bar">Sponsored by 213 Ultimate Club</footer>
 
+  <div id="form-overlay" class="overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="form-title">Neue Rundenzeit eintragen</h2>
+        <button id="close-form-btn" class="btn btn-ghost btn-small">✕ Schließen</button>
+      </div>
+      <form id="entry-form">
+        <div class="form-grid">
+          <label class="field">
+            <span>Fahrer *</span>
+            <input name="driver" list="driver-list" required maxlength="60" placeholder="z. B. Max">
+          </label>
+          <label class="field">
+            <span>Strecke *</span>
+            <select name="track" required><option value="">Bitte wählen…</option></select>
+          </label>
+          <label class="field">
+            <span>Auto *</span>
+            <select name="car" required><option value="">Bitte wählen…</option></select>
+          </label>
+          <label class="field">
+            <span>Rundenzeit * (m:ss.mmm)</span>
+            <input name="lapTime" required placeholder="1:47.325" inputmode="text">
+          </label>
+          <label class="field">
+            <span>Datum *</span>
+            <input name="date" type="date" required>
+          </label>
+          <label class="field field-wide">
+            <span>Notiz</span>
+            <input name="note" maxlength="300" placeholder="optional, z. B. Setup oder Wetter">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Speichern</button>
+          <button type="button" class="btn btn-ghost hidden" id="cancel-edit-btn">Abbrechen</button>
+        </div>
+        <p id="form-error" class="form-error hidden"></p>
+      </form>
+    </div>
+  </div>
+
+  <datalist id="driver-list"></datalist>
+
+  <script src="iracing-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
