@@ -7,7 +7,8 @@ filterbaren Dashboard anzeigen. Die Daten liegen in einer SQLite-Datei auf dem N
 ## Features
 
 - Auswahllisten für Strecke und Auto mit allen aktiven iRacing-Inhalten
-  (Strecken inkl. aller Varianten; Autos: Road-Klassen, Stand in `public/iracing-data.js`)
+  (Strecken: alle Road-Kurse inkl. Varianten – Roval- und Street-Courses dabei, Oval/Dirt/Rallycross raus;
+  Autos: Road-Klassen; Stand in `public/iracing-data.js`)
 - Dashboard mit Klick-Sortierung auf jeder Spalte (auf-/absteigend, auch nach Datum)
 - Filter nach Fahrer, Strecke und Auto plus Freitextsuche
 - Bestzeit pro Strecke wird grün mit 🏆 hervorgehoben

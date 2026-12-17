@@ -1,7 +1,7 @@
 // Automatisch erzeugt aus den offiziellen iRacing-Supportseiten
 // Quelle Autos: https://support.iracing.com/support/solutions/articles/31000172625-filepath-for-active-iracing-cars
 // Quelle Strecken: https://support.iracing.com/support/solutions/articles/31000176962-filepath-for-active-iracing-tracks
-// Stand: 2026-12-16 | aktive Road-Fahrzeuge und aktive Strecken inkl. Varianten
+// Stand: 2026-12-16 | aktive Road-Fahrzeuge und aktive Road-Strecken (inkl. Roval- und Street-Courses, ohne Oval/Dirt/Rallycross)
 
 const IRACING_CARS = {
   "GTP / Hypercar": [
@@ -139,8 +139,7 @@ const IRACING_TRACKS = [
     [
       "Auto Club Speedway - Competition",
       "Auto Club Speedway - Interior",
-      "Auto Club Speedway - Moto",
-      "Auto Club Speedway - Oval"
+      "Auto Club Speedway - Moto"
     ]
   ],
   [
@@ -165,9 +164,7 @@ const IRACING_TRACKS = [
       "Autodromo Nazionale Monza - GP without chicanes",
       "Autodromo Nazionale Monza - GP without first chicane",
       "Autodromo Nazionale Monza - Grand Prix",
-      "Autodromo Nazionale Monza - Junior",
-      "Autodromo Nazionale Monza - Oval - Left turning",
-      "Autodromo Nazionale Monza - Oval - Right turning"
+      "Autodromo Nazionale Monza - Junior"
     ]
   ],
   [
@@ -177,9 +174,7 @@ const IRACING_TRACKS = [
       "Autódromo Hermanos Rodríguez (Mexico City) - Grand Prix",
       "Autódromo Hermanos Rodríguez (Mexico City) - Grand Prix Historic",
       "Autódromo Hermanos Rodríguez (Mexico City) - National",
-      "Autódromo Hermanos Rodríguez (Mexico City) - National Historic",
-      "Autódromo Hermanos Rodríguez (Mexico City) - Oval",
-      "Autódromo Hermanos Rodríguez (Mexico City) - Oval Stadium"
+      "Autódromo Hermanos Rodríguez (Mexico City) - National Historic"
     ]
   ],
   [
@@ -198,26 +193,10 @@ const IRACING_TRACKS = [
     ]
   ],
   [
-    "Bark River International Raceway",
-    [
-      "Bark River International Raceway"
-    ]
-  ],
-  [
     "Brands Hatch Circuit",
     [
       "Brands Hatch Circuit - Grand Prix",
-      "Brands Hatch Circuit - Indy",
-      "Brands Hatch Circuit - Rallycross"
-    ]
-  ],
-  [
-    "Bristol Motor Speedway",
-    [
-      "Bristol Motor Speedway - Dirt",
-      "Bristol Motor Speedway - Dirt - 2021",
-      "Bristol Motor Speedway - Dual Pit Roads",
-      "Bristol Motor Speedway - Single Pit Road"
+      "Brands Hatch Circuit - Indy"
     ]
   ],
   [
@@ -236,12 +215,6 @@ const IRACING_TRACKS = [
     ]
   ],
   [
-    "Cedar Lake Speedway",
-    [
-      "Cedar Lake Speedway"
-    ]
-  ],
-  [
     "Centripetal Circuit",
     [
       "Centripetal Circuit"
@@ -250,23 +223,8 @@ const IRACING_TRACKS = [
   [
     "Charlotte Motor Speedway",
     [
-      "Charlotte Motor Speedway - Legends Oval",
-      "Charlotte Motor Speedway - Legends Oval",
-      "Charlotte Motor Speedway - Legends RC Oval Long",
-      "Charlotte Motor Speedway - Legends RC Oval Long",
-      "Charlotte Motor Speedway - Legends RC Oval Medium",
-      "Charlotte Motor Speedway - Legends RC Oval Medium",
-      "Charlotte Motor Speedway - Legends RC Oval Short",
-      "Charlotte Motor Speedway - Legends RC Oval Short",
-      "Charlotte Motor Speedway - Oval - 2018",
-      "Charlotte Motor Speedway - Oval - 2018",
-      "Charlotte Motor Speedway - Rallycross",
-      "Charlotte Motor Speedway - Rallycross",
-      "Charlotte Motor Speedway - Roval",
       "Charlotte Motor Speedway - Roval",
       "Charlotte Motor Speedway - Roval - 2018",
-      "Charlotte Motor Speedway - Roval - 2018",
-      "Charlotte Motor Speedway - Roval Long",
       "Charlotte Motor Speedway - Roval Long"
     ]
   ],
@@ -278,26 +236,13 @@ const IRACING_TRACKS = [
     ]
   ],
   [
-    "Chicagoland Speedway",
-    [
-      "Chicagoland Speedway"
-    ]
-  ],
-  [
-    "Chili Bowl",
-    [
-      "Chili Bowl"
-    ]
-  ],
-  [
     "Circuit de Barcelona-Catalunya",
     [
       "Circuit de Barcelona-Catalunya - Club",
       "Circuit de Barcelona-Catalunya - Grand Prix",
       "Circuit de Barcelona-Catalunya - Historic",
       "Circuit de Barcelona-Catalunya - Moto",
-      "Circuit de Barcelona-Catalunya - National",
-      "Circuit de Barcelona-Catalunya - Rallycross"
+      "Circuit de Barcelona-Catalunya - National"
     ]
   ],
   [
@@ -368,8 +313,6 @@ const IRACING_TRACKS = [
     "Circuit Zolder",
     [
       "Circuit Zolder - Alternate",
-      "Circuit Zolder - Alternate",
-      "Circuit Zolder - Grand Prix",
       "Circuit Zolder - Grand Prix"
     ]
   ],
@@ -389,45 +332,15 @@ const IRACING_TRACKS = [
     ]
   ],
   [
-    "Concord Speedway",
-    [
-      "Concord Speedway"
-    ]
-  ],
-  [
-    "Crandon International Raceway",
-    [
-      "Crandon International Raceway - Full",
-      "Crandon International Raceway - Short"
-    ]
-  ],
-  [
-    "Darlington Raceway",
-    [
-      "Darlington Raceway"
-    ]
-  ],
-  [
     "Daytona International Speedway",
     [
       "Daytona International Speedway - Moto",
       "Daytona International Speedway - Moto - 2008",
       "Daytona International Speedway - NASCAR Road Course",
-      "Daytona International Speedway - Oval",
-      "Daytona International Speedway - Oval - 2008",
       "Daytona International Speedway - Road Course",
       "Daytona International Speedway - Road Course - 2008",
       "Daytona International Speedway - Short",
       "Daytona International Speedway - Short - 2008"
-    ]
-  ],
-  [
-    "Daytona Rallycross and Dirt Road",
-    [
-      "Daytona Rallycross and Dirt Road - Dirt Road Long",
-      "Daytona Rallycross and Dirt Road - Dirt Road Short",
-      "Daytona Rallycross and Dirt Road - Rallycross Long",
-      "Daytona Rallycross and Dirt Road - Rallycross Short"
     ]
   ],
   [
@@ -444,50 +357,9 @@ const IRACING_TRACKS = [
     ]
   ],
   [
-    "Dover Motor Speedway",
-    [
-      "Dover Motor Speedway"
-    ]
-  ],
-  [
     "EchoPark Speedway (Atlanta)",
     [
-      "EchoPark Speedway (Atlanta) - Legends Oval - 2008",
-      "EchoPark Speedway (Atlanta) - Oval",
-      "EchoPark Speedway (Atlanta) - Oval - 2008",
-      "EchoPark Speedway (Atlanta) - Rallycross Long",
-      "EchoPark Speedway (Atlanta) - Rallycross Short",
       "EchoPark Speedway (Atlanta) - Road Course - 2008"
-    ]
-  ],
-  [
-    "Eldora Speedway",
-    [
-      "Eldora Speedway"
-    ]
-  ],
-  [
-    "Fairbury Speedway",
-    [
-      "Fairbury Speedway"
-    ]
-  ],
-  [
-    "Federated Auto Parts Raceway at I-55",
-    [
-      "Federated Auto Parts Raceway at I-55"
-    ]
-  ],
-  [
-    "Firebird Motorsports Park",
-    [
-      "Firebird Motorsports Park"
-    ]
-  ],
-  [
-    "Five Flags Speedway",
-    [
-      "Five Flags Speedway"
     ]
   ],
   [
@@ -495,12 +367,6 @@ const IRACING_TRACKS = [
     [
       "Fuji International Speedway - Grand Prix",
       "Fuji International Speedway - No Chicane"
-    ]
-  ],
-  [
-    "Hickory Motor Speedway",
-    [
-      "Hickory Motor Speedway"
     ]
   ],
   [
@@ -521,8 +387,6 @@ const IRACING_TRACKS = [
   [
     "Homestead Miami Speedway",
     [
-      "Homestead Miami Speedway - Open Wheel Oval",
-      "Homestead Miami Speedway - Oval",
       "Homestead Miami Speedway - Road Course A",
       "Homestead Miami Speedway - Road Course B"
     ]
@@ -534,19 +398,9 @@ const IRACING_TRACKS = [
     ]
   ],
   [
-    "Huset's Speedway",
-    [
-      "Huset's Speedway"
-    ]
-  ],
-  [
     "Indianapolis Motor Speedway",
     [
       "Indianapolis Motor Speedway - Bike",
-      "Indianapolis Motor Speedway - Open Wheel Oval",
-      "Indianapolis Motor Speedway - Open Wheel Oval - 2009",
-      "Indianapolis Motor Speedway - Oval",
-      "Indianapolis Motor Speedway - Oval - 2009",
       "Indianapolis Motor Speedway - Road Course",
       "Indianapolis Motor Speedway - Road Course - 2009"
     ]
@@ -554,52 +408,15 @@ const IRACING_TRACKS = [
   [
     "Iowa Speedway",
     [
-      "Iowa Speedway - Infield Legends",
       "Iowa Speedway - Infield Road Course",
-      "Iowa Speedway - Legends",
-      "Iowa Speedway - Oval",
-      "Iowa Speedway - Oval - 2011",
-      "Iowa Speedway - Rallycross",
       "Iowa Speedway - Road Course"
-    ]
-  ],
-  [
-    "iRacing Superspeedway",
-    [
-      "iRacing Superspeedway"
-    ]
-  ],
-  [
-    "Irwindale Speedway",
-    [
-      "Irwindale Speedway - Figure Eight",
-      "Irwindale Speedway - Figure Eight Jump",
-      "Irwindale Speedway - Inner",
-      "Irwindale Speedway - Outer",
-      "Irwindale Speedway - Outer - Inner"
     ]
   ],
   [
     "Kansas Speedway",
     [
       "Kansas Speedway - Infield Road Course",
-      "Kansas Speedway - Oval",
       "Kansas Speedway - Road Course"
-    ]
-  ],
-  [
-    "Kentucky Speedway",
-    [
-      "Kentucky Speedway - Oval"
-    ]
-  ],
-  [
-    "Kevin Harvick's Kern Raceway",
-    [
-      "Kevin Harvick's Kern Raceway - Asphalt Track",
-      "Kevin Harvick's Kern Raceway - Dirt Mini Oval",
-      "Kevin Harvick's Kern Raceway - Dirt Track",
-      "Kevin Harvick's Kern Raceway - Legends"
     ]
   ],
   [
@@ -608,58 +425,15 @@ const IRACING_TRACKS = [
       "Knockhill Racing Circuit - International",
       "Knockhill Racing Circuit - International Reverse",
       "Knockhill Racing Circuit - National",
-      "Knockhill Racing Circuit - National Reverse",
-      "Knockhill Racing Circuit - Rallycross",
-      "Knockhill Racing Circuit - Tri-Oval"
-    ]
-  ],
-  [
-    "Knoxville Raceway",
-    [
-      "Knoxville Raceway"
-    ]
-  ],
-  [
-    "Kokomo Speedway",
-    [
-      "Kokomo Speedway - Tires In",
-      "Kokomo Speedway - Tires Out"
-    ]
-  ],
-  [
-    "Langley Speedway",
-    [
-      "Langley Speedway"
-    ]
-  ],
-  [
-    "Lanier National Speedway",
-    [
-      "Lanier National Speedway - Asphalt",
-      "Lanier National Speedway - Dirt"
+      "Knockhill Racing Circuit - National Reverse"
     ]
   ],
   [
     "Las Vegas Motor Speedway",
     [
-      "Las Vegas Motor Speedway - Infield Legends Oval",
-      "Las Vegas Motor Speedway - Legends Oval",
-      "Las Vegas Motor Speedway - Oval",
       "Las Vegas Motor Speedway - Road Course Combined",
       "Las Vegas Motor Speedway - Road Course Long",
       "Las Vegas Motor Speedway - Road Course Short"
-    ]
-  ],
-  [
-    "Lernerville Speedway",
-    [
-      "Lernerville Speedway"
-    ]
-  ],
-  [
-    "Limaland Motorsports Park",
-    [
-      "Limaland Motorsports Park"
     ]
   ],
   [
@@ -673,51 +447,17 @@ const IRACING_TRACKS = [
     ]
   ],
   [
-    "Lincoln Speedway",
-    [
-      "Lincoln Speedway"
-    ]
-  ],
-  [
     "Long Beach Street Circuit",
     [
       "Long Beach Street Circuit"
     ]
   ],
   [
-    "Los Angeles Memorial Coliseum",
-    [
-      "Los Angeles Memorial Coliseum"
-    ]
-  ],
-  [
-    "Lucas Oil Indianapolis Raceway Park",
-    [
-      "Lucas Oil Indianapolis Raceway Park - Oval",
-      "Lucas Oil Indianapolis Raceway Park - Rallycross"
-    ]
-  ],
-  [
-    "Lucas Oil Speedway",
-    [
-      "Lucas Oil Speedway - Dirt Oval",
-      "Lucas Oil Speedway - Off Road"
-    ]
-  ],
-  [
     "Lånkebanen (Hell RX)",
     [
       "Lånkebanen (Hell RX) - Club",
-      "Lånkebanen (Hell RX) - Hell Rallycross",
-      "Lånkebanen (Hell RX) - Rallycross Short",
       "Lånkebanen (Hell RX) - Road Long",
       "Lånkebanen (Hell RX) - Road Short"
-    ]
-  ],
-  [
-    "Martinsville Speedway",
-    [
-      "Martinsville Speedway"
     ]
   ],
   [
@@ -731,25 +471,11 @@ const IRACING_TRACKS = [
     ]
   ],
   [
-    "Michigan International Speedway",
-    [
-      "Michigan International Speedway"
-    ]
-  ],
-  [
     "Mid-Ohio Sports Car Course",
     [
-      "Mid-Ohio Sports Car Course - Alt Oval",
       "Mid-Ohio Sports Car Course - Chicane",
       "Mid-Ohio Sports Car Course - Full Course",
-      "Mid-Ohio Sports Car Course - Oval",
       "Mid-Ohio Sports Car Course - Short"
-    ]
-  ],
-  [
-    "Millbridge Speedway",
-    [
-      "Millbridge Speedway"
     ]
   ],
   [
@@ -767,7 +493,6 @@ const IRACING_TRACKS = [
     [
       "Mobility Resort Motegi - East",
       "Mobility Resort Motegi - Grand Prix",
-      "Mobility Resort Motegi - Oval",
       "Mobility Resort Motegi - West"
     ]
   ],
@@ -806,29 +531,8 @@ const IRACING_TRACKS = [
     ]
   ],
   [
-    "Myrtle Beach Speedway",
-    [
-      "Myrtle Beach Speedway"
-    ]
-  ],
-  [
-    "Nashville Fairgrounds Speedway",
-    [
-      "Nashville Fairgrounds Speedway - Mini",
-      "Nashville Fairgrounds Speedway - Oval"
-    ]
-  ],
-  [
-    "Nashville Superspeedway",
-    [
-      "Nashville Superspeedway"
-    ]
-  ],
-  [
     "New Hampshire Motor Speedway",
     [
-      "New Hampshire Motor Speedway - Legends",
-      "New Hampshire Motor Speedway - Oval",
       "New Hampshire Motor Speedway - Road Course",
       "New Hampshire Motor Speedway - Road Course with North Oval",
       "New Hampshire Motor Speedway - Road Course with South Oval"
@@ -841,19 +545,6 @@ const IRACING_TRACKS = [
       "New Jersey Motorsports Park - Thunderbolt w/both chicanes",
       "New Jersey Motorsports Park - Thunderbolt w/first chicane",
       "New Jersey Motorsports Park - Thunderbolt w/second chicane"
-    ]
-  ],
-  [
-    "New Smyrna Speedway",
-    [
-      "New Smyrna Speedway"
-    ]
-  ],
-  [
-    "North Wilkesboro Speedway",
-    [
-      "North Wilkesboro Speedway",
-      "North Wilkesboro Speedway - 1987"
     ]
   ],
   [
@@ -902,14 +593,6 @@ const IRACING_TRACKS = [
     ]
   ],
   [
-    "Oswego Speedway",
-    [
-      "Oswego Speedway - Dirt",
-      "Oswego Speedway - Mini Oval",
-      "Oswego Speedway - Oval"
-    ]
-  ],
-  [
     "Oulton Park Circuit",
     [
       "Oulton Park Circuit - Fosters",
@@ -923,34 +606,9 @@ const IRACING_TRACKS = [
     ]
   ],
   [
-    "Oxford Plains Speedway",
-    [
-      "Oxford Plains Speedway"
-    ]
-  ],
-  [
     "Phillip Island Circuit",
     [
       "Phillip Island Circuit"
-    ]
-  ],
-  [
-    "Phoenix Raceway",
-    [
-      "Phoenix Raceway - Oval",
-      "Phoenix Raceway - Oval w/open Dogleg"
-    ]
-  ],
-  [
-    "Pocono Raceway",
-    [
-      "Pocono Raceway"
-    ]
-  ],
-  [
-    "Port Royal Speedway",
-    [
-      "Port Royal Speedway"
     ]
   ],
   [
@@ -966,12 +624,6 @@ const IRACING_TRACKS = [
       "Red Bull Ring - Grand Prix",
       "Red Bull Ring - National",
       "Red Bull Ring - North"
-    ]
-  ],
-  [
-    "Richmond Raceway",
-    [
-      "Richmond Raceway"
     ]
   ],
   [
@@ -993,8 +645,6 @@ const IRACING_TRACKS = [
     "Rockingham Speedway",
     [
       "Rockingham Speedway - Infield Road Course",
-      "Rockingham Speedway - Oval",
-      "Rockingham Speedway - Oval",
       "Rockingham Speedway - Road Course",
       "Rockingham Speedway - Short Road Course"
     ]
@@ -1046,13 +696,6 @@ const IRACING_TRACKS = [
     ]
   ],
   [
-    "Slinger Speedway",
-    [
-      "Slinger Speedway - Figure Eight",
-      "Slinger Speedway - Oval"
-    ]
-  ],
-  [
     "Snetterton Circuit",
     [
       "Snetterton Circuit - 100",
@@ -1064,35 +707,10 @@ const IRACING_TRACKS = [
     "Sonoma Raceway",
     [
       "Sonoma Raceway - NASCAR Long",
-      "Sonoma Raceway - NASCAR Long",
-      "Sonoma Raceway - NASCAR Short",
       "Sonoma Raceway - NASCAR Short",
       "Sonoma Raceway - Open Wheel 2008-2011",
-      "Sonoma Raceway - Open Wheel 2008-2011",
       "Sonoma Raceway - Open Wheel 2012-2018",
-      "Sonoma Raceway - Open Wheel 2012-2018",
-      "Sonoma Raceway - Open Wheel pre-2008",
-      "Sonoma Raceway - Open Wheel pre-2008",
-      "Sonoma Raceway - Rallycross"
-    ]
-  ],
-  [
-    "South Boston Speedway",
-    [
-      "South Boston Speedway"
-    ]
-  ],
-  [
-    "Southern National Motorsports Park",
-    [
-      "Southern National Motorsports Park"
-    ]
-  ],
-  [
-    "Stafford Motor Speedway",
-    [
-      "Stafford Motor Speedway - Full Course",
-      "Stafford Motor Speedway - Mini Mile"
+      "Sonoma Raceway - Open Wheel pre-2008"
     ]
   ],
   [
@@ -1100,7 +718,6 @@ const IRACING_TRACKS = [
     [
       "Summit Point Raceway - Jefferson Circuit",
       "Summit Point Raceway - Jefferson Reverse",
-      "Summit Point Raceway - Oval",
       "Summit Point Raceway - School",
       "Summit Point Raceway - Short",
       "Summit Point Raceway - Summit Point Raceway"
@@ -1114,43 +731,6 @@ const IRACING_TRACKS = [
       "Suzuka International Racing Course - Moto",
       "Suzuka International Racing Course - West",
       "Suzuka International Racing Course - West w/chicane"
-    ]
-  ],
-  [
-    "Talladega Superspeedway",
-    [
-      "Talladega Superspeedway"
-    ]
-  ],
-  [
-    "Texas Motor Speedway",
-    [
-      "Texas Motor Speedway - Legends Oval",
-      "Texas Motor Speedway - Oval"
-    ]
-  ],
-  [
-    "The Bullring",
-    [
-      "The Bullring"
-    ]
-  ],
-  [
-    "The Dirt Track at Charlotte",
-    [
-      "The Dirt Track at Charlotte"
-    ]
-  ],
-  [
-    "The Milwaukee Mile",
-    [
-      "The Milwaukee Mile"
-    ]
-  ],
-  [
-    "Thompson Speedway Motorsports Park",
-    [
-      "Thompson Speedway Motorsports Park"
     ]
   ],
   [
@@ -1172,13 +752,6 @@ const IRACING_TRACKS = [
     ]
   ],
   [
-    "USA International Speedway",
-    [
-      "USA International Speedway - Asphalt",
-      "USA International Speedway - Dirt"
-    ]
-  ],
-  [
     "Virginia International Raceway",
     [
       "Virginia International Raceway - Full Course",
@@ -1186,12 +759,6 @@ const IRACING_TRACKS = [
       "Virginia International Raceway - North Course",
       "Virginia International Raceway - Patriot Course",
       "Virginia International Raceway - South Course"
-    ]
-  ],
-  [
-    "Volusia Speedway Park",
-    [
-      "Volusia Speedway Park"
     ]
   ],
   [
@@ -1211,24 +778,6 @@ const IRACING_TRACKS = [
     ]
   ],
   [
-    "Weedsport Speedway",
-    [
-      "Weedsport Speedway"
-    ]
-  ],
-  [
-    "Wild West Motorsports Park",
-    [
-      "Wild West Motorsports Park"
-    ]
-  ],
-  [
-    "Williams Grove Speedway",
-    [
-      "Williams Grove Speedway"
-    ]
-  ],
-  [
     "Willow Springs International Raceway",
     [
       "Willow Springs International Raceway"
@@ -1238,15 +787,12 @@ const IRACING_TRACKS = [
     "Winton Motor Raceway",
     [
       "Winton Motor Raceway - Club",
-      "Winton Motor Raceway - National",
-      "Winton Motor Raceway - Rallycross"
+      "Winton Motor Raceway - National"
     ]
   ],
   [
     "World Wide Technology Raceway (Gateway)",
     [
-      "World Wide Technology Raceway (Gateway) - 2025 - Oval",
-      "World Wide Technology Raceway (Gateway) - Oval",
       "World Wide Technology Raceway (Gateway) - Road Course"
     ]
   ]
