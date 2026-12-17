@@ -14,7 +14,7 @@ filterbaren Dashboard anzeigen. Die Daten liegen in einer SQLite-Datei auf dem N
 - Bestzeit pro Strecke wird grün mit 🏆 hervorgehoben
 - Kennzahlen: Runden im Filter, Bestzeit, gesamte Fahrzeit, aktive Fahrer
 - Einträge bearbeiten und löschen
-- PIN-Schutz, Dark Mode, responsiv für iPad und Smartphone („Zum Home-Bildschirm“ macht es zur App)
+- PIN-Schutz, Dark Mode, responsiv für iPad und Smartphone („Zum Home-Bildschirm“ macht es zur App, inkl. eigenem App-Icon)
 - Daten in einer einzelnen SQLite-Datei – einfach zu sichern
 
 ## Setup auf der Synology NAS (Container Manager)
