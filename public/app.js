@@ -1,5 +1,6 @@
 const PIN_KEY = 'rtt_pin';
 const THEME_KEY = 'rtt_theme';
+const RECENT_KEY = 'rtt_recent';
 let entries = [];
 let editingId = null;
 let sortKey = 'date';
@@ -61,30 +62,65 @@ function carNames() {
   return Object.values(IRACING_CARS).flat();
 }
 
-function ensureOption(select, value) {
-  if (!value) return;
-  if (![...select.options].some((o) => o.value === value)) {
-    const opt = document.createElement('option');
-    opt.value = value;
-    opt.textContent = value;
-    select.appendChild(opt);
+function recentLists() {
+  let saved = { tracks: [], cars: [] };
+  try {
+    saved = JSON.parse(localStorage.getItem(RECENT_KEY)) || saved;
+  } catch { }
+  if (!saved.tracks.length && !saved.cars.length && entries.length) {
+    const byNewest = [...entries].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+    saved = {
+      tracks: [...new Set(byNewest.map((e) => e.track))].slice(0, 5),
+      cars: [...new Set(byNewest.map((e) => e.car))].slice(0, 5),
+    };
   }
+  return saved;
+}
+
+function saveRecent(track, car) {
+  const saved = recentLists();
+  const next = {
+    tracks: [track, ...saved.tracks.filter((t) => t !== track)].slice(0, 5),
+    cars: [car, ...saved.cars.filter((c) => c !== car)].slice(0, 5),
+  };
+  localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+}
+
+function recentOptgroup(recent, mainPool) {
+  const values = recent.filter((v) => mainPool.includes(v));
+  if (!values.length) return '';
+  const opts = values.map((v) => `<option>${escapeHtml(v)}</option>`).join('');
+  return `<optgroup label="Zuletzt benutzt">${opts}</optgroup>`;
 }
 
 function fillEntryTrackSelect() {
+  const recent = recentLists().tracks;
+  const pool = trackNames();
+  const recentSet = new Set(recent.filter((v) => pool.includes(v)));
   const select = $('#entry-form').track;
-  select.innerHTML = '<option value="">Bitte wählen…</option>' + IRACING_TRACKS.map(([venue, variants]) => {
-    const opts = variants.map((v) => `<option>${escapeHtml(v)}</option>`).join('');
-    return `<optgroup label="${escapeHtml(venue)}">${opts}</optgroup>`;
-  }).join('');
+  select.innerHTML = '<option value="">Bitte wählen…</option>'
+    + recentOptgroup(recent, pool)
+    + IRACING_TRACKS.map(([venue, variants]) => {
+      const remaining = variants.filter((v) => !recentSet.has(v));
+      if (!remaining.length) return '';
+      const opts = remaining.map((v) => `<option>${escapeHtml(v)}</option>`).join('');
+      return `<optgroup label="${escapeHtml(venue)}">${opts}</optgroup>`;
+    }).join('');
 }
 
 function fillEntryCarSelect() {
+  const recent = recentLists().cars;
+  const pool = carNames();
+  const recentSet = new Set(recent.filter((v) => pool.includes(v)));
   const select = $('#entry-form').car;
-  select.innerHTML = '<option value="">Bitte wählen…</option>' + Object.entries(IRACING_CARS).map(([group, cars]) => {
-    const opts = cars.map((c) => `<option>${escapeHtml(c)}</option>`).join('');
-    return `<optgroup label="${escapeHtml(group)}">${opts}</optgroup>`;
-  }).join('');
+  select.innerHTML = '<option value="">Bitte wählen…</option>'
+    + recentOptgroup(recent, pool)
+    + Object.entries(IRACING_CARS).map(([group, cars]) => {
+      const remaining = cars.filter((c) => !recentSet.has(c));
+      if (!remaining.length) return '';
+      const opts = remaining.map((c) => `<option>${escapeHtml(c)}</option>`).join('');
+      return `<optgroup label="${escapeHtml(group)}">${opts}</optgroup>`;
+    }).join('');
 }
 
 function fillSelect(select, values, allLabel) {
@@ -198,7 +234,19 @@ async function refresh() {
   render();
 }
 
+function ensureOption(select, value) {
+  if (!value) return;
+  if (![...select.options].some((o) => o.value === value)) {
+    const opt = document.createElement('option');
+    opt.value = value;
+    opt.textContent = value;
+    select.appendChild(opt);
+  }
+}
+
 function openForm() {
+  fillEntryTrackSelect();
+  fillEntryCarSelect();
   $('#form-overlay').classList.remove('hidden');
   setTimeout(() => $('#entry-form').driver.focus(), 50);
 }
@@ -222,6 +270,7 @@ function startEdit(id) {
   const entry = entries.find((e) => e.id === id);
   if (!entry) return;
   editingId = id;
+  openForm();
   const form = $('#entry-form');
   ensureOption(form.track, entry.track);
   ensureOption(form.car, entry.car);
@@ -234,7 +283,6 @@ function startEdit(id) {
   $('#form-title').textContent = 'Eintrag bearbeiten';
   $('#submit-btn').textContent = 'Änderungen speichern';
   $('#cancel-edit-btn').classList.remove('hidden');
-  openForm();
 }
 
 async function submitForm(event) {
@@ -259,6 +307,7 @@ async function submitForm(event) {
     } else {
       await api('/api/entries', { method: 'POST', body: JSON.stringify(payload) });
     }
+    saveRecent(payload.track, payload.car);
     closeForm();
     await refresh();
   } catch (err) {
