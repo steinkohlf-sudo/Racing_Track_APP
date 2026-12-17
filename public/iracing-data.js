@@ -2,6 +2,8 @@
 // Quelle Autos: https://support.iracing.com/support/solutions/articles/31000172625-filepath-for-active-iracing-cars
 // Quelle Strecken: https://support.iracing.com/support/solutions/articles/31000176962-filepath-for-active-iracing-tracks
 // Stand: 2026-12-16 | aktive Road-Fahrzeuge und aktive Road-Strecken (inkl. Roval- und Street-Courses, ohne Oval/Dirt/Rallycross)
+// Manuell ergaenzt (fehlt noch auf der offiziellen Liste): BMW M2 Racing (G87), 2026 Season 3
+// Quelle: https://www.iracing.com/cars/bmw-m2-racing-g87/
 
 const IRACING_CARS = {
   "GTP / Hypercar": [
@@ -57,6 +59,7 @@ const IRACING_CARS = {
   ],
   "Cup and one-make": [
     "BMW M2 CSR",
+    "BMW M2 Racing (G87)",
     "Ferrari 296 Challenge",
     "Global Mazda MX-5 Cup",
     "Kia Optima",
