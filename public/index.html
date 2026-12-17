@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Racing Tracker">
+  <title>Racing Track App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="pin-overlay" class="overlay hidden">
+    <div class="pin-card">
+      <div class="pin-logo">🏁</div>
+      <h1>Racing Track App</h1>
+      <p>Bitte PIN eingeben</p>
+      <input type="password" id="pin-input" inputmode="numeric" autocomplete="off" placeholder="PIN">
+      <button id="pin-submit" class="btn btn-primary">Entsperren</button>
+      <p id="pin-error" class="pin-error hidden">Falsche PIN, bitte erneut versuchen.</p>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <h1>🏁 Racing Track App</h1>
+      <button id="lock-btn" class="btn btn-ghost" title="App sperren">🔒 Sperren</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats" id="stats"></section>
+
+    <section class="card form-card">
+      <h2 id="form-title">Neue Rundenzeit eintragen</h2>
+      <form id="entry-form">
+        <div class="form-grid">
+          <label class="field">
+            <span>Fahrer *</span>
+            <input name="driver" list="driver-list" required maxlength="60" placeholder="z. B. Max">
+          </label>
+          <label class="field">
+            <span>Strecke *</span>
+            <input name="track" list="track-list" required maxlength="80" placeholder="z. B. Spa-Francorchamps">
+          </label>
+          <label class="field">
+            <span>Auto *</span>
+            <input name="car" list="car-list" required maxlength="80" placeholder="z. B. Porsche 911 GT3 R">
+          </label>
+          <label class="field">
+            <span>Rundenzeit * (m:ss.mmm)</span>
+            <input name="lapTime" required placeholder="1:47.325" inputmode="text">
+          </label>
+          <label class="field">
+            <span>Datum *</span>
+            <input name="date" type="date" required>
+          </label>
+          <label class="field field-wide">
+            <span>Notiz</span>
+            <input name="note" maxlength="300" placeholder="optional, z. B. Setup oder Wetter">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Speichern</button>
+          <button type="button" class="btn btn-ghost hidden" id="cancel-edit-btn">Abbrechen</button>
+        </div>
+        <p id="form-error" class="form-error hidden"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="filters">
+        <select id="filter-driver"><option value="">Alle Fahrer</option></select>
+        <select id="filter-track"><option value="">Alle Strecken</option></select>
+        <select id="filter-car"><option value="">Alle Autos</option></select>
+        <input id="filter-search" type="search" placeholder="Suchen…">
+      </div>
+      <div class="table-wrap">
+        <table id="dashboard">
+          <thead>
+            <tr>
+              <th data-key="driver">Fahrer</th>
+              <th data-key="track">Strecke</th>
+              <th data-key="car">Auto</th>
+              <th data-key="lap_ms">Rundenzeit</th>
+              <th data-key="date">Datum</th>
+              <th data-key="note">Notiz</th>
+              <th class="no-sort"></th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+        <p id="empty-state" class="empty-state hidden">Noch keine Einträge – trage oben deine erste Rundenzeit ein!</p>
+      </div>
+    </section>
+  </main>
+
+  <datalist id="driver-list"></datalist>
+  <datalist id="track-list"></datalist>
+  <datalist id="car-list"></datalist>
+
+  <script src="app.js"></script>
+</body>
+</html>

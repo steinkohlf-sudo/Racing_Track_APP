@@ -1,0 +1,48 @@
+# 🏁 Racing Track App
+
+Einfacher iRacing-Rundenzeiten-Tracker für das Heimnetz: Rundenzeiten von dir und deinen Freunden
+eingeben (Wer – Welche Zeit – Welche Strecke – Welches Auto) und auf einem sortier- und
+filterbaren Dashboard anzeigen. Die Daten liegen in einer SQLite-Datei auf dem NAS.
+
+## Features
+
+- Eingabe von Fahrer, Strecke, Auto, Rundenzeit (`m:ss.mmm`), Datum und Notiz
+- Dashboard mit Klick-Sortierung auf jeder Spalte (auf-/absteigend)
+- Filter nach Fahrer, Strecke und Auto plus Freitextsuche
+- Bestzeit pro Strecke wird grün mit 🏆 hervorgehoben
+- Kennzahlen: Runden im Filter, Bestzeit, mediane Rundenzeit, aktive Fahrer
+- Einträge bearbeiten und löschen
+- PIN-Schutz, responsiv für iPad und Smartphone („Zum Home-Bildschirm“ macht es zur App)
+- Daten in einer einzelnen SQLite-Datei – einfach zu sichern
+
+## Setup auf der Synology NAS (Container Manager)
+
+1. Repo auf die NAS klonen oder die Dateien in einen freigegebenen Ordner legen
+   (z. B. `/docker/racing-track-app`).
+2. In `docker-compose.yml` die Umgebungsvariable `APP_PIN` auf eine eigene PIN setzen
+   (Standard: `1234` – unbedingt ändern!).
+3. *Container Manager* → *Projekt* → *Erstellen* → den Ordner mit der
+   `docker-compose.yml` auswählen → *Erstellen*.
+4. Im Heimnetz öffnen: `http://<nas-ip>:8080`, PIN eingeben, fertig.
+5. Auf dem iPad/Smartphone: über „Teilen → Zum Home-Bildschirm“ als App ablegen.
+
+Die Datenbank liegt unter `./data/racing.db` neben der Compose-Datei – dieser Ordner
+reicht als Backup.
+
+> Die App ist bewusst **nur im Heimnetz** erreichbar: kein Port-Forwarding am Router einrichten.
+
+## Lokale Entwicklung
+
+```bash
+npm install
+APP_PIN=iracing npm start
+# http://localhost:8080
+```
+
+Erfordert Node.js 22.5+ (nutzt das eingebaute `node:sqlite`).
+
+## Technik
+
+- **Backend:** Node.js + Express, SQLite über `node:sqlite` (keine nativen Abhängigkeiten)
+- **Frontend:** klassisches HTML/CSS/JS, keine Build-Schritte
+- **Auth:** PIN wird gegen die Umgebungsvariable `APP_PIN` geprüft und auf dem Gerät gespeichert

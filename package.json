@@ -1,0 +1,15 @@
+{
+  "name": "racing-track-app",
+  "version": "1.0.0",
+  "description": "iRacing Rundenzeiten-Tracker fuer das Heimnetz",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
