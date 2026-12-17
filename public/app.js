@@ -1,4 +1,5 @@
 const PIN_KEY = 'rtt_pin';
+const THEME_KEY = 'rtt_theme';
 let entries = [];
 let editingId = null;
 let sortKey = 'date';
@@ -45,6 +46,57 @@ function parseLapMs(text) {
   return (+match[1]) * 60000 + (+match[2]) * 1000 + (+match[3].padEnd(3, '0'));
 }
 
+function formatTotalTime(ms) {
+  const hours = Math.floor(ms / 3600000);
+  const minutes = Math.floor((ms % 3600000) / 60000);
+  const seconds = Math.floor((ms % 60000) / 1000);
+  return `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+}
+
+function trackNames() {
+  return IRACING_TRACKS.flatMap(([, variants]) => variants);
+}
+
+function carNames() {
+  return Object.values(IRACING_CARS).flat();
+}
+
+function ensureOption(select, value) {
+  if (!value) return;
+  if (![...select.options].some((o) => o.value === value)) {
+    const opt = document.createElement('option');
+    opt.value = value;
+    opt.textContent = value;
+    select.appendChild(opt);
+  }
+}
+
+function fillEntryTrackSelect() {
+  const select = $('#entry-form').track;
+  select.innerHTML = '<option value="">Bitte wählen…</option>' + IRACING_TRACKS.map(([venue, variants]) => {
+    const opts = variants.map((v) => `<option>${escapeHtml(v)}</option>`).join('');
+    return `<optgroup label="${escapeHtml(venue)}">${opts}</optgroup>`;
+  }).join('');
+}
+
+function fillEntryCarSelect() {
+  const select = $('#entry-form').car;
+  select.innerHTML = '<option value="">Bitte wählen…</option>' + Object.entries(IRACING_CARS).map(([group, cars]) => {
+    const opts = cars.map((c) => `<option>${escapeHtml(c)}</option>`).join('');
+    return `<optgroup label="${escapeHtml(group)}">${opts}</optgroup>`;
+  }).join('');
+}
+
+function fillSelect(select, values, allLabel) {
+  const current = select.value;
+  select.innerHTML = `<option value="">${allLabel}</option>` + values.map((v) => `<option>${escapeHtml(v)}</option>`).join('');
+  if (values.includes(current)) select.value = current;
+}
+
+function fillDatalist(id, values) {
+  $(id).innerHTML = values.map((v) => `<option>${escapeHtml(v)}</option>`).join('');
+}
+
 function filteredEntries() {
   const driver = $('#filter-driver').value;
   const track = $('#filter-track').value;
@@ -76,36 +128,23 @@ function renderStats() {
   const list = filteredEntries();
   const total = list.length;
   const best = total ? list.reduce((min, e) => (e.lap_ms < min.lap_ms ? e : min)) : null;
-  const byLap = [...list].sort((a, b) => a.lap_ms - b.lap_ms);
-  const median = byLap.length ? byLap[Math.floor(byLap.length / 2)].lap_time : '–';
+  const totalTime = list.reduce((sum, e) => sum + e.lap_ms, 0);
   const driverCount = new Set(list.map((e) => e.driver)).size;
   $('#stats').innerHTML = `
     <div class="stat"><div class="stat-value">${total}</div><div class="stat-label">Runden im Filter</div></div>
     <div class="stat"><div class="stat-value">${best ? best.lap_time : '–'}</div><div class="stat-label">Bestzeit (${best ? best.driver : '–'})</div></div>
-    <div class="stat"><div class="stat-value">${median}</div><div class="stat-label">Mediane Rundenzeit</div></div>
+    <div class="stat"><div class="stat-value">${formatTotalTime(totalTime)}</div><div class="stat-label">Gesamte Fahrzeit</div></div>
     <div class="stat"><div class="stat-value">${driverCount}</div><div class="stat-label">Fahrer aktiv</div></div>`;
 }
 
 function renderMeta() {
   const drivers = [...new Set(entries.map((e) => e.driver))].sort((a, b) => a.localeCompare(b, 'de'));
-  const tracks = [...new Set(entries.map((e) => e.track))].sort((a, b) => a.localeCompare(b, 'de'));
-  const cars = [...new Set(entries.map((e) => e.car))].sort((a, b) => a.localeCompare(b, 'de'));
+  const tracks = [...new Set([...trackNames(), ...entries.map((e) => e.track)])].sort((a, b) => a.localeCompare(b, 'de'));
+  const cars = [...new Set([...carNames(), ...entries.map((e) => e.car)])].sort((a, b) => a.localeCompare(b, 'de'));
   fillSelect($('#filter-driver'), drivers, 'Alle Fahrer');
   fillSelect($('#filter-track'), tracks, 'Alle Strecken');
   fillSelect($('#filter-car'), cars, 'Alle Autos');
   fillDatalist('#driver-list', drivers);
-  fillDatalist('#track-list', tracks);
-  fillDatalist('#car-list', cars);
-}
-
-function fillSelect(select, values, allLabel) {
-  const current = select.value;
-  select.innerHTML = `<option value="">${allLabel}</option>` + values.map((v) => `<option>${escapeHtml(v)}</option>`).join('');
-  if (values.includes(current)) select.value = current;
-}
-
-function fillDatalist(id, values) {
-  $(id).innerHTML = values.map((v) => `<option>${escapeHtml(v)}</option>`).join('');
 }
 
 function escapeHtml(text) {
@@ -159,6 +198,16 @@ async function refresh() {
   render();
 }
 
+function openForm() {
+  $('#form-overlay').classList.remove('hidden');
+  setTimeout(() => $('#entry-form').driver.focus(), 50);
+}
+
+function closeForm() {
+  $('#form-overlay').classList.add('hidden');
+  resetForm();
+}
+
 function resetForm() {
   editingId = null;
   $('#entry-form').reset();
@@ -174,6 +223,8 @@ function startEdit(id) {
   if (!entry) return;
   editingId = id;
   const form = $('#entry-form');
+  ensureOption(form.track, entry.track);
+  ensureOption(form.car, entry.car);
   form.driver.value = entry.driver;
   form.track.value = entry.track;
   form.car.value = entry.car;
@@ -183,7 +234,7 @@ function startEdit(id) {
   $('#form-title').textContent = 'Eintrag bearbeiten';
   $('#submit-btn').textContent = 'Änderungen speichern';
   $('#cancel-edit-btn').classList.remove('hidden');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  openForm();
 }
 
 async function submitForm(event) {
@@ -208,7 +259,7 @@ async function submitForm(event) {
     } else {
       await api('/api/entries', { method: 'POST', body: JSON.stringify(payload) });
     }
-    resetForm();
+    closeForm();
     await refresh();
   } catch (err) {
     if (err.message === 'unauthorized') return;
@@ -229,11 +280,35 @@ async function deleteEntry(id) {
   }
 }
 
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $('#theme-btn').textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+}
+
+function initTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+}
+
 $('#pin-submit').addEventListener('click', tryPin);
 $('#pin-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryPin(); });
 $('#lock-btn').addEventListener('click', showPinOverlay);
+$('#theme-btn').addEventListener('click', toggleTheme);
+$('#open-form-btn').addEventListener('click', openForm);
+$('#close-form-btn').addEventListener('click', closeForm);
+$('#cancel-edit-btn').addEventListener('click', closeForm);
+$('#form-overlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeForm(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !$('#form-overlay').classList.contains('hidden')) closeForm();
+});
 $('#entry-form').addEventListener('submit', submitForm);
-$('#cancel-edit-btn').addEventListener('click', resetForm);
 $('#filter-driver').addEventListener('change', render);
 $('#filter-track').addEventListener('change', render);
 $('#filter-car').addEventListener('change', render);
@@ -261,6 +336,9 @@ $('#table-body').addEventListener('click', (e) => {
 });
 
 (async function init() {
+  initTheme();
+  fillEntryTrackSelect();
+  fillEntryCarSelect();
   $('#entry-form').date.value = new Date().toISOString().slice(0, 10);
   if (!localStorage.getItem(PIN_KEY)) { showPinOverlay(); return; }
   try {
