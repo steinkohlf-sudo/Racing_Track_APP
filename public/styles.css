@@ -136,6 +136,25 @@ select option {
 
 .form-actions { margin-top: 14px; display: flex; gap: 10px; }
 
+.lap-wheel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lap-wheel select {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.lap-sep {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
 .btn {
   font: inherit;
   font-weight: 600;

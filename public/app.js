@@ -63,34 +63,37 @@ function carNames() {
 }
 
 function recentLists() {
-  let saved = { tracks: [], cars: [] };
+  let saved = { tracks: [], cars: [], drivers: [] };
   try {
     saved = JSON.parse(localStorage.getItem(RECENT_KEY)) || saved;
   } catch { }
-  if (!saved.tracks.length && !saved.cars.length && entries.length) {
+  if (!saved.tracks.length && !saved.cars.length && !saved.drivers?.length && entries.length) {
     const byNewest = [...entries].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
     saved = {
       tracks: [...new Set(byNewest.map((e) => e.track))].slice(0, 5),
       cars: [...new Set(byNewest.map((e) => e.car))].slice(0, 5),
+      drivers: [...new Set(byNewest.map((e) => e.driver))].slice(0, 5),
     };
   }
+  saved.drivers = saved.drivers || [];
   return saved;
 }
 
-function saveRecent(track, car) {
+function saveRecent(driver, track, car) {
   const saved = recentLists();
   const next = {
     tracks: [track, ...saved.tracks.filter((t) => t !== track)].slice(0, 5),
     cars: [car, ...saved.cars.filter((c) => c !== car)].slice(0, 5),
+    drivers: [driver, ...saved.drivers.filter((d) => d !== driver)].slice(0, 5),
   };
   localStorage.setItem(RECENT_KEY, JSON.stringify(next));
 }
 
-function recentOptgroup(recent, mainPool) {
+function recentOptgroup(label, recent, mainPool) {
   const values = recent.filter((v) => mainPool.includes(v));
   if (!values.length) return '';
   const opts = values.map((v) => `<option>${escapeHtml(v)}</option>`).join('');
-  return `<optgroup label="Zuletzt benutzt">${opts}</optgroup>`;
+  return `<optgroup label="${escapeHtml(label)}">${opts}</optgroup>`;
 }
 
 function fillEntryTrackSelect() {
@@ -99,7 +102,7 @@ function fillEntryTrackSelect() {
   const recentSet = new Set(recent.filter((v) => pool.includes(v)));
   const select = $('#entry-form').track;
   select.innerHTML = '<option value="">Bitte wählen…</option>'
-    + recentOptgroup(recent, pool)
+    + recentOptgroup('Zuletzt benutzt', recent, pool)
     + IRACING_TRACKS.map(([venue, variants]) => {
       const remaining = variants.filter((v) => !recentSet.has(v));
       if (!remaining.length) return '';
@@ -114,7 +117,7 @@ function fillEntryCarSelect() {
   const recentSet = new Set(recent.filter((v) => pool.includes(v)));
   const select = $('#entry-form').car;
   select.innerHTML = '<option value="">Bitte wählen…</option>'
-    + recentOptgroup(recent, pool)
+    + recentOptgroup('Zuletzt benutzt', recent, pool)
     + Object.entries(IRACING_CARS).map(([group, cars]) => {
       const remaining = cars.filter((c) => !recentSet.has(c));
       if (!remaining.length) return '';
@@ -123,14 +126,55 @@ function fillEntryCarSelect() {
     }).join('');
 }
 
+function fillDriverSelect() {
+  const known = [...new Set(entries.map((e) => e.driver))].sort((a, b) => a.localeCompare(b, 'de'));
+  const recent = recentLists().drivers.filter((d) => !known.includes(d));
+  const recentSet = new Set(recent);
+  const select = $('#driver-select');
+  select.innerHTML = '<option value="">Bitte wählen…</option>'
+    + (recent.length ? `<optgroup label="Letzte Fahrer">${recent.map((d) => `<option>${escapeHtml(d)}</option>`).join('')}</optgroup>` : '')
+    + (known.length ? `<optgroup label="Alle Fahrer">${known.filter((d) => !recentSet.has(d)).map((d) => `<option>${escapeHtml(d)}</option>`).join('')}</optgroup>` : '')
+    + '<option value="__new__">➕ Neuer Fahrer…</option>';
+}
+
+function fillLapWheels() {
+  const form = $('#entry-form');
+  form.lapMin.innerHTML = Array.from({ length: 21 }, (_, m) => `<option value="${m}">${m}</option>`).join('');
+  form.lapSec.innerHTML = Array.from({ length: 60 }, (_, s) => `<option value="${s}">${String(s).padStart(2, '0')}</option>`).join('');
+  form.lapMs.innerHTML = Array.from({ length: 1000 }, (_, ms) => `<option value="${ms}">${String(ms).padStart(3, '0')}</option>`).join('');
+}
+
+function setLapWheel(lapTime) {
+  const parsed = parseLapMs(lapTime);
+  if (parsed === null) return;
+  const form = $('#entry-form');
+  form.lapMin.value = Math.floor(parsed / 60000);
+  form.lapSec.value = Math.floor((parsed % 60000) / 1000);
+  form.lapMs.value = parsed % 1000;
+}
+
+function composedLapTime() {
+  const form = $('#entry-form');
+  return `${form.lapMin.value}:${String(form.lapSec.value).padStart(2, '0')}.${String(form.lapMs.value).padStart(3, '0')}`;
+}
+
 function fillSelect(select, values, allLabel) {
   const current = select.value;
   select.innerHTML = `<option value="">${allLabel}</option>` + values.map((v) => `<option>${escapeHtml(v)}</option>`).join('');
   if (values.includes(current)) select.value = current;
 }
 
-function fillDatalist(id, values) {
-  $(id).innerHTML = values.map((v) => `<option>${escapeHtml(v)}</option>`).join('');
+function fillFilterSelect(select, values, allLabel, recent) {
+  const current = select.value;
+  const recentInPool = (recent || []).filter((v) => values.includes(v));
+  const recentSet = new Set(recentInPool);
+  let html = `<option value="">${allLabel}</option>`;
+  if (recentInPool.length) {
+    html += `<optgroup label="Zuletzt benutzt">` + recentInPool.map((v) => `<option>${escapeHtml(v)}</option>`).join('') + `</optgroup>`;
+  }
+  html += values.filter((v) => !recentSet.has(v)).map((v) => `<option>${escapeHtml(v)}</option>`).join('');
+  select.innerHTML = html;
+  if ([...select.options].some((o) => o.value === current)) select.value = current;
 }
 
 function filteredEntries() {
@@ -177,10 +221,10 @@ function renderMeta() {
   const drivers = [...new Set(entries.map((e) => e.driver))].sort((a, b) => a.localeCompare(b, 'de'));
   const tracks = [...new Set([...trackNames(), ...entries.map((e) => e.track)])].sort((a, b) => a.localeCompare(b, 'de'));
   const cars = [...new Set([...carNames(), ...entries.map((e) => e.car)])].sort((a, b) => a.localeCompare(b, 'de'));
+  const recent = recentLists();
   fillSelect($('#filter-driver'), drivers, 'Alle Fahrer');
-  fillSelect($('#filter-track'), tracks, 'Alle Strecken');
-  fillSelect($('#filter-car'), cars, 'Alle Autos');
-  fillDatalist('#driver-list', drivers);
+  fillFilterSelect($('#filter-track'), tracks, 'Alle Strecken', recent.tracks);
+  fillFilterSelect($('#filter-car'), cars, 'Alle Autos', recent.cars);
 }
 
 function escapeHtml(text) {
@@ -245,10 +289,12 @@ function ensureOption(select, value) {
 }
 
 function openForm() {
+  fillDriverSelect();
   fillEntryTrackSelect();
   fillEntryCarSelect();
+  $('#driver-new-field').classList.add('hidden');
   $('#form-overlay').classList.remove('hidden');
-  setTimeout(() => $('#entry-form').driver.focus(), 50);
+  setTimeout(() => $('#driver-select').focus(), 50);
 }
 
 function closeForm() {
@@ -259,7 +305,12 @@ function closeForm() {
 function resetForm() {
   editingId = null;
   $('#entry-form').reset();
-  $('#entry-form').date.value = new Date().toISOString().slice(0, 10);
+  const form = $('#entry-form');
+  form.lapMin.value = 1;
+  form.lapSec.value = 0;
+  form.lapMs.value = 0;
+  $('#driver-new-field').classList.add('hidden');
+  form.date.value = new Date().toISOString().slice(0, 10);
   $('#form-title').textContent = 'Neue Rundenzeit eintragen';
   $('#submit-btn').textContent = 'Speichern';
   $('#cancel-edit-btn').classList.add('hidden');
@@ -272,14 +323,16 @@ function startEdit(id) {
   editingId = id;
   openForm();
   const form = $('#entry-form');
+  ensureOption(form.driverSelect, entry.driver);
   ensureOption(form.track, entry.track);
   ensureOption(form.car, entry.car);
-  form.driver.value = entry.driver;
+  form.driverSelect.value = entry.driver;
   form.track.value = entry.track;
   form.car.value = entry.car;
-  form.lapTime.value = entry.lap_time;
+  setLapWheel(entry.lap_time);
   form.date.value = entry.date;
   form.note.value = entry.note;
+  $('#driver-new-field').classList.add('hidden');
   $('#form-title').textContent = 'Eintrag bearbeiten';
   $('#submit-btn').textContent = 'Änderungen speichern';
   $('#cancel-edit-btn').classList.remove('hidden');
@@ -288,16 +341,27 @@ function startEdit(id) {
 async function submitForm(event) {
   event.preventDefault();
   const form = $('#entry-form');
+  let driver;
+  if (form.driverSelect.value === '__new__') {
+    driver = form.driverNew.value.trim();
+    if (!driver) {
+      $('#form-error').textContent = 'Bitte einen Namen für den neuen Fahrer eingeben.';
+      $('#form-error').classList.remove('hidden');
+      return;
+    }
+  } else {
+    driver = form.driverSelect.value;
+  }
   const payload = {
-    driver: form.driver.value,
+    driver,
     track: form.track.value,
     car: form.car.value,
-    lapTime: form.lapTime.value,
+    lapTime: composedLapTime(),
     date: form.date.value,
     note: form.note.value,
   };
-  if (parseLapMs(payload.lapTime) === null) {
-    $('#form-error').textContent = 'Rundenzeit muss im Format m:ss.mmm sein, z. B. 1:47.325';
+  if (!driver || !payload.track || !payload.car) {
+    $('#form-error').textContent = 'Bitte Fahrer, Strecke und Auto auswählen.';
     $('#form-error').classList.remove('hidden');
     return;
   }
@@ -307,7 +371,7 @@ async function submitForm(event) {
     } else {
       await api('/api/entries', { method: 'POST', body: JSON.stringify(payload) });
     }
-    saveRecent(payload.track, payload.car);
+    saveRecent(payload.driver, payload.track, payload.car);
     closeForm();
     await refresh();
   } catch (err) {
@@ -384,10 +448,18 @@ $('#table-body').addEventListener('click', (e) => {
   if (btn.dataset.action === 'delete') deleteEntry(id);
 });
 
+$('#driver-select').addEventListener('change', () => {
+  const isNew = $('#driver-select').value === '__new__';
+  $('#driver-new-field').classList.toggle('hidden', !isNew);
+  if (isNew) setTimeout(() => $('#driver-new').focus(), 50);
+});
+
 (async function init() {
   initTheme();
-  fillEntryTrackSelect();
-  fillEntryCarSelect();
+  fillLapWheels();
+  $('#entry-form').lapMin.value = 1;
+  $('#entry-form').lapSec.value = 0;
+  $('#entry-form').lapMs.value = 0;
   $('#entry-form').date.value = new Date().toISOString().slice(0, 10);
   if (!localStorage.getItem(PIN_KEY)) { showPinOverlay(); return; }
   try {

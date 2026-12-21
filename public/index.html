@@ -80,7 +80,11 @@
         <div class="form-grid">
           <label class="field">
             <span>Fahrer *</span>
-            <input name="driver" list="driver-list" required maxlength="60" placeholder="z. B. Max">
+            <select name="driverSelect" id="driver-select" required><option value="">Bitte wählen…</option></select>
+          </label>
+          <label class="field hidden" id="driver-new-field">
+            <span>Neuer Fahrer</span>
+            <input name="driverNew" id="driver-new" maxlength="60" placeholder="Name eingeben">
           </label>
           <label class="field">
             <span>Strecke *</span>
@@ -91,8 +95,14 @@
             <select name="car" required><option value="">Bitte wählen…</option></select>
           </label>
           <label class="field">
-            <span>Rundenzeit * (m:ss.mmm)</span>
-            <input name="lapTime" required placeholder="1:47.325" inputmode="text">
+            <span>Rundenzeit *</span>
+            <div class="lap-wheel">
+              <select name="lapMin" aria-label="Minuten"></select>
+              <span class="lap-sep">:</span>
+              <select name="lapSec" aria-label="Sekunden"></select>
+              <span class="lap-sep">.</span>
+              <select name="lapMs" aria-label="Millisekunden"></select>
+            </div>
           </label>
           <label class="field">
             <span>Datum *</span>
@@ -111,8 +121,6 @@
       </form>
     </div>
   </div>
-
-  <datalist id="driver-list"></datalist>
 
   <script src="iracing-data.js"></script>
   <script src="app.js"></script>
