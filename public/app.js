@@ -250,8 +250,6 @@ function renderTable() {
     const bestCount = list.filter((x) => x.track === e.track && x.lap_ms === e.lap_ms).length;
     const badge = isBest && bestCount === 1 ? '<span class="best-badge">🏆 Bestzeit</span>' : '';
     const invalidBadge = typeof e.note === 'string' && e.note.includes('(invalide)') ? '<span class="invalid-badge">⚠️ invalide</span>' : '';
-    const pitBadge = typeof e.note === 'string' && e.note.includes('(Pit In)') ? '<span class="pit-badge">🅿️ Pit In</span>'
-      : typeof e.note === 'string' && e.note.includes('(Pit Out)') ? '<span class="pit-badge">🅿️ Pit Out</span>' : '';
     return `
       <tr data-id="${e.id}" class="${isBest ? 'best-lap' : ''}">
         <td>${escapeHtml(e.driver)}</td>
@@ -259,7 +257,7 @@ function renderTable() {
         <td>${escapeHtml(e.car)}</td>
         <td class="lap-cell">${escapeHtml(e.lap_time)}${badge}</td>
         <td>${escapeHtml(e.date)}</td>
-        <td class="note-cell">${escapeHtml(e.note)}${invalidBadge}${pitBadge}</td>
+        <td class="note-cell">${escapeHtml(e.note)}${invalidBadge}</td>
         <td class="row-actions">
           <button class="btn btn-ghost btn-small" data-action="edit">✏️</button>
           <button class="btn btn-danger btn-small" data-action="delete">🗑️</button>

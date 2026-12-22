@@ -20,8 +20,8 @@ filterbaren Dashboard anzeigen. Die Daten liegen in einer SQLite-Datei auf dem N
 - **Garage-61-Sync:** holt neue Runden aus deinem Garage-61-Konto (inkl. Teamkollegen) und pflegt
   sie automatisch ein – auch invalide Runden, diese sind im Dashboard mit „⚠️ invalide" markiert
   (Vermerk „Import: Garage 61 (invalide)" in der Notiz-Spalte). Auf der Nürburgring-Nordschleife
-  „Touristenfahrten" werden zusätzlich Pit-In- und Pit-Out-Runden importiert (Markierung
-  „🅿️ Pit In/Out"), auf allen anderen Strecken nur vollständige Runden. Der Sync beginnt mit der
+  „Touristenfahrten" werden zusätzlich Pit-In- und Pit-Out-Runden importiert, auf allen anderen
+  Strecken nur vollständige Runden. Der Sync beginnt mit der
   ersten Synchronisierung: alles, was danach gefahren wird, wird importiert. Runden werden
   anhand ihres Zeitstempels dem Fahrer zugeordnet, der laut „Steht am Rig“-Protokoll zu dem
   Zeitpunkt angemeldet war. Voraussetzung: `GARAGE61_TOKEN` in der `docker-compose.yml`

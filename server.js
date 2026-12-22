@@ -248,8 +248,7 @@ app.post('/api/sync-g61', async (req, res) => {
       const lapDate = new Date(lap.startTime).toLocaleDateString('sv');
 
       const invalid = lap.clean === false;
-      const pitTag = lap.pitIn ? ' (Pit In)' : lap.pitOut ? ' (Pit Out)' : '';
-      const note = `Import: Garage 61${invalid ? ' (invalide)' : ''}${pitTag}`;
+      const note = `Import: Garage 61${invalid ? ' (invalide)' : ''}`;
       const result = db.prepare(
         'INSERT INTO entries (driver, track, car, lap_ms, lap_time, date, note) VALUES (?, ?, ?, ?, ?, ?, ?)'
       ).run(driver, track, car, lapMs, formatLapTime(lapMs), lapDate, note);
