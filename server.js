@@ -202,7 +202,7 @@ async function fetchG61Laps(afterIso) {
   const laps = [];
   let offset = 0;
   for (;;) {
-    const url = `${GARAGE61_BASE}laps?group=none&lapTypes=1&limit=1000&offset=${offset}` + (afterIso ? `&after=${encodeURIComponent(afterIso)}` : '');
+    const url = `${GARAGE61_BASE}laps?group=none&lapTypes=1,3,4&limit=1000&offset=${offset}` + (afterIso ? `&after=${encodeURIComponent(afterIso)}` : '');
     const res = await fetch(url, { headers: { Authorization: `Bearer ${GARAGE61_TOKEN}` } });
     if (!res.ok) {
       const text = await res.text();
@@ -241,11 +241,15 @@ app.post('/api/sync-g61', async (req, res) => {
       const lapMs = Math.round(lap.lapTime * 1000);
       const track = lap.track.variant ? `${lap.track.name} - ${lap.track.variant}` : lap.track.name;
       const car = lap.car.name;
+      const isPitLap = Boolean(lap.pitIn || lap.pitOut);
+      const isTourist = /nordschleife/i.test(lap.track.name || '') && /tourist/i.test(lap.track.variant || '');
+      if (isPitLap && !isTourist) continue;
       const driver = driverForLap(lap.startTime) || (lap.driver ? `${lap.driver.firstName || ''} ${lap.driver.lastName || ''}`.trim() : '') || 'Unbekannt';
       const lapDate = new Date(lap.startTime).toLocaleDateString('sv');
 
       const invalid = lap.clean === false;
-      const note = invalid ? 'Import: Garage 61 (invalide)' : 'Import: Garage 61';
+      const pitTag = lap.pitIn ? ' (Pit In)' : lap.pitOut ? ' (Pit Out)' : '';
+      const note = `Import: Garage 61${invalid ? ' (invalide)' : ''}${pitTag}`;
       const result = db.prepare(
         'INSERT INTO entries (driver, track, car, lap_ms, lap_time, date, note) VALUES (?, ?, ?, ?, ?, ?, ?)'
       ).run(driver, track, car, lapMs, formatLapTime(lapMs), lapDate, note);
