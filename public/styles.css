@@ -255,6 +255,14 @@ tr.best-lap .lap-cell { color: var(--best-text); }
   color: var(--best-text);
 }
 
+.invalid-badge {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #e0a13a;
+}
+
 .note-cell { color: var(--muted); max-width: 220px; overflow-wrap: anywhere; }
 .row-actions { white-space: nowrap; text-align: right; }
 

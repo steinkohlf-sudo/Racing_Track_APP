@@ -228,7 +228,7 @@ app.post('/api/sync-g61', async (req, res) => {
   }
   try {
     const lastSync = getSyncState('lastSync');
-    const afterIso = lastSync || new Date(Date.now() - 30 * 86400000).toISOString();
+    const afterIso = lastSync || new Date().toISOString();
     const laps = await fetchG61Laps(afterIso);
 
     let imported = 0;
@@ -244,9 +244,11 @@ app.post('/api/sync-g61', async (req, res) => {
       const driver = driverForLap(lap.startTime) || (lap.driver ? `${lap.driver.firstName || ''} ${lap.driver.lastName || ''}`.trim() : '') || 'Unbekannt';
       const lapDate = new Date(lap.startTime).toLocaleDateString('sv');
 
+      const invalid = lap.clean === false;
+      const note = invalid ? 'Import: Garage 61 (invalide)' : 'Import: Garage 61';
       const result = db.prepare(
         'INSERT INTO entries (driver, track, car, lap_ms, lap_time, date, note) VALUES (?, ?, ?, ?, ?, ?, ?)'
-      ).run(driver, track, car, lapMs, formatLapTime(lapMs), lapDate, 'Import: Garage 61');
+      ).run(driver, track, car, lapMs, formatLapTime(lapMs), lapDate, note);
       imported += 1;
       db.prepare('INSERT OR IGNORE INTO imported_laps (g61_id, entry_id) VALUES (?, ?)').run(lap.id, result.lastInsertRowid);
     }
