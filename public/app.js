@@ -410,6 +410,34 @@ function initTheme() {
   applyTheme(saved || (prefersDark ? 'dark' : 'light'));
 }
 
+async function loadCurrentDriver() {
+  const data = await api('/api/current-driver');
+  const select = $('#current-driver-select');
+  const known = [...new Set(entries.map((e) => e.driver))].sort((a, b) => a.localeCompare(b, 'de'));
+  const options = known.filter((d) => d !== data.driver);
+  select.innerHTML = (data.driver ? `<option>${escapeHtml(data.driver)}</option>` : '<option value="">– bitte wählen –</option>')
+    + options.map((d) => `<option>${escapeHtml(d)}</option>`).join('')
+    + '<option value="__new__">➕ Anderer Fahrer…</option>';
+}
+
+async function setCurrentDriver(driver) {
+  await api('/api/current-driver', { method: 'POST', body: JSON.stringify({ driver }) });
+  await loadCurrentDriver();
+}
+
+async function runSync() {
+  const status = $('#sync-status');
+  status.textContent = 'Sync läuft…';
+  try {
+    const result = await api('/api/sync-g61', { method: 'POST' });
+    status.textContent = `Zuletzt: ${new Date(result.lastSync).toLocaleString('de-DE')} · ${result.imported} neue Zeiten aus ${result.considered} Runden`;
+    await refresh();
+  } catch (err) {
+    if (err.message === 'unauthorized') return;
+    status.textContent = `Fehler: ${err.message}`;
+  }
+}
+
 $('#pin-submit').addEventListener('click', tryPin);
 $('#pin-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryPin(); });
 $('#lock-btn').addEventListener('click', showPinOverlay);
@@ -454,6 +482,19 @@ $('#driver-select').addEventListener('change', () => {
   if (isNew) setTimeout(() => $('#driver-new').focus(), 50);
 });
 
+$('#current-driver-select').addEventListener('change', async () => {
+  const select = $('#current-driver-select');
+  if (select.value === '__new__') {
+    const name = prompt('Name des Fahrers:');
+    if (!name || !name.trim()) { await loadCurrentDriver(); return; }
+    await setCurrentDriver(name.trim());
+    return;
+  }
+  if (select.value) await setCurrentDriver(select.value);
+});
+
+$('#sync-btn').addEventListener('click', runSync);
+
 (async function init() {
   initTheme();
   fillLapWheels();
@@ -464,6 +505,15 @@ $('#driver-select').addEventListener('change', () => {
   if (!localStorage.getItem(PIN_KEY)) { showPinOverlay(); return; }
   try {
     await refresh();
+    await loadCurrentDriver();
+    const syncInfo = await api('/api/sync-g61');
+    if (!syncInfo.configured) {
+      $('#sync-btn').disabled = true;
+      $('#sync-btn').title = 'Erst GARAGE61_TOKEN in der docker-compose.yml setzen';
+      $('#sync-status').textContent = 'Sync inaktiv (kein Token konfiguriert)';
+    } else if (syncInfo.lastSync) {
+      $('#sync-status').textContent = `Letzter Sync: ${new Date(syncInfo.lastSync).toLocaleString('de-DE')}`;
+    }
   } catch {
     showPinOverlay();
   }
