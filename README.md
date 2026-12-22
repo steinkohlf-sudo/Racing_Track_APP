@@ -17,8 +17,10 @@ filterbaren Dashboard anzeigen. Die Daten liegen in einer SQLite-Datei auf dem N
 - **Aktueller Fahrer + Stream Deck:** „Steht am Rig“ zeigt, wer gerade fährt; per HTTP-Aufruf
   (z. B. Stream-Deck-Plugin „HTTP Request“) setzt ein Button pro Freund den Fahrer:
   `http://<nas-ip>:8080/api/current-driver?driver=<Name>&pin=<PIN>`
-- **Garage-61-Sync:** holt neue saubere Runden aus deinem Garage-61-Konto (inkl. Teamkollegen)
-  und pflegt persönliche Bestverbesserungen automatisch ein. Runden werden anhand ihres
+- **Garage-61-Sync:** holt neue Runden aus deinem Garage-61-Konto (inkl. Teamkollegen) und pflegt
+  sie automatisch ein – auch invalide Runden, diese sind im Dashboard mit „⚠️ invalide" markiert
+  (Vermerk „Import: Garage 61 (invalide)" in der Notiz-Spalte). Der Sync beginnt mit der ersten
+  Synchronisierung: alles, was danach gefahren wird, wird importiert. Runden werden anhand ihres
   Zeitstempels dem Fahrer zugeordnet, der laut „Steht am Rig“-Protokoll zu dem Zeitpunkt
   angemeldet war. Voraussetzung: `GARAGE61_TOKEN` in der `docker-compose.yml` (API-Token aus dem
   Garage-61-Entwicklerportal). Ohne Token bleibt der Sync inaktiv.
