@@ -38,7 +38,17 @@
     <section class="stats" id="stats"></section>
 
     <section class="card action-card">
-      <button id="open-form-btn" class="btn btn-primary btn-big">➕ Neue Rundenzeit eintragen</button>
+      <div class="action-row">
+        <button id="open-form-btn" class="btn btn-primary btn-big">➕ Neue Rundenzeit eintragen</button>
+        <div class="current-driver-box">
+          <span class="cd-label">🎤 Steht am Rig:</span>
+          <select id="current-driver-select"><option value="">–</option></select>
+        </div>
+      </div>
+      <div class="sync-row">
+        <button id="sync-btn" class="btn btn-ghost btn-small">🔄 Garage-61-Sync</button>
+        <span id="sync-status" class="sync-status"></span>
+      </div>
     </section>
 
     <section class="card">
