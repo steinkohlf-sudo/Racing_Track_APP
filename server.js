@@ -244,16 +244,11 @@ app.post('/api/sync-g61', async (req, res) => {
       const driver = driverForLap(lap.startTime) || (lap.driver ? `${lap.driver.firstName || ''} ${lap.driver.lastName || ''}`.trim() : '') || 'Unbekannt';
       const lapDate = new Date(lap.startTime).toLocaleDateString('sv');
 
-      const best = db.prepare('SELECT MIN(lap_ms) AS best FROM entries WHERE driver = ? AND track = ? AND car = ?').get(driver, track, car);
-      let entryId = null;
-      if (!best || best.best === null || lapMs < best.best) {
-        const result = db.prepare(
-          'INSERT INTO entries (driver, track, car, lap_ms, lap_time, date, note) VALUES (?, ?, ?, ?, ?, ?, ?)'
-        ).run(driver, track, car, lapMs, formatLapTime(lapMs), lapDate, 'Import: Garage 61');
-        entryId = result.lastInsertRowid;
-        imported += 1;
-      }
-      db.prepare('INSERT OR IGNORE INTO imported_laps (g61_id, entry_id) VALUES (?, ?)').run(lap.id, entryId);
+      const result = db.prepare(
+        'INSERT INTO entries (driver, track, car, lap_ms, lap_time, date, note) VALUES (?, ?, ?, ?, ?, ?, ?)'
+      ).run(driver, track, car, lapMs, formatLapTime(lapMs), lapDate, 'Import: Garage 61');
+      imported += 1;
+      db.prepare('INSERT OR IGNORE INTO imported_laps (g61_id, entry_id) VALUES (?, ?)').run(lap.id, result.lastInsertRowid);
     }
 
     const nowIso = new Date().toISOString();
